@@ -1,0 +1,230 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:prakt.ViewModels" 
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="550" d:DesignHeight="850"
+        x:Class="prakt.Views.MainWindow"
+        x:CompileBindings="False"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Мои Задачи"
+        Width="550" Height="850"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource SystemBackgroundColor}">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <Window.Styles>
+        <!-- Карточка задачи -->
+        <Style Selector="Border.task-card">
+            <Setter Property="Background" Value="{DynamicResource SystemCardBackgroundBrush}"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="Margin" Value="0,8"/>
+            <Setter Property="BoxShadow" Value="0 2 8 0 #00000010"/>
+        </Style>
+        <Style Selector="Border.task-card:pointerover">
+            <Setter Property="Background" Value="{DynamicResource SystemControlBackgroundListLowBrush}"/>
+        </Style>
+
+        <!-- Кнопка Добавить -->
+        <Style Selector="Button.action-btn">
+            <Setter Property="Background" Value="{DynamicResource SystemAccentColor}"/>
+            <Setter Property="Foreground" Value="{DynamicResource SystemAccentColorForeground}"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="24,12"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style Selector="Button.action-btn:pointerover">
+            <Setter Property="Background" Value="{DynamicResource SystemAccentColorDark1}"/>
+        </Style>
+        <Style Selector="Button.action-btn:disabled">
+            <Setter Property="Opacity" Value="0.5"/>
+        </Style>
+
+        <!-- Поле ввода -->
+        <Style Selector="TextBox.modern-input">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="14,12"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Background" Value="{DynamicResource SystemControlBackgroundAltHighBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+            <Setter Property="CaretBrush" Value="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemControlStrokeChromeLowBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style Selector="TextBox.modern-input:focus">
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemAccentColor}"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+        <Style Selector="TextBox.watermark">
+            <Setter Property="Foreground" Value="{DynamicResource SystemControlPageTextBaseMediumBrush}"/>
+        </Style>
+
+        <!-- Фильтр -->
+        <Style Selector="ComboBox.filter-box">
+            <Setter Property="Background" Value="{DynamicResource SystemControlBackgroundAltHighBrush}"/>
+            <Setter Property="Foreground" Value="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemControlStrokeChromeLowBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="MinWidth" Value="180"/>
+        </Style>
+
+        <!-- Кнопка темы -->
+        <Style Selector="Button.theme-btn">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="CornerRadius" Value="20"/>
+        </Style>
+        <Style Selector="Button.theme-btn:pointerover">
+            <Setter Property="Background" Value="{DynamicResource SystemControlBackgroundListLowBrush}"/>
+        </Style>
+
+        <!-- Кнопки действий (Иконки) -->
+        <Style Selector="Button.icon-btn">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="CornerRadius" Value="20"/>
+        </Style>
+        <Style Selector="Button.icon-btn.complete">
+            <Setter Property="Foreground" Value="#10B981"/>
+        </Style>
+        <Style Selector="Button.icon-btn.complete:pointerover">
+            <Setter Property="Background" Value="#10B98120"/>
+        </Style>
+        <Style Selector="Button.icon-btn.delete">
+            <Setter Property="Foreground" Value="#EF4444"/>
+        </Style>
+        <Style Selector="Button.icon-btn.delete:pointerover">
+            <Setter Property="Background" Value="#EF444420"/>
+        </Style>
+    </Window.Styles>
+
+    <DockPanel Margin="30">
+        <!-- 1. ШАПКА (Верх) -->
+        <Grid DockPanel.Dock="Top" Margin="0,0,0,25">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                <TextBlock Text="Мои Задачи" 
+                           FontSize="32" 
+                           FontWeight="ExtraBold" 
+                           Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                <TextBlock Text="Планируй, выполняй, побеждай" 
+                           FontSize="14" 
+                           Foreground="{DynamicResource SystemControlPageTextBaseMediumBrush}" 
+                           Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <Button Grid.Column="1" 
+                    Classes="theme-btn"
+                    Command="{Binding ToggleThemeCommand}"
+                    ToolTip.Tip="Переключить тему">
+                <TextBlock Text="{Binding IsDarkTheme, Converter={StaticResource ThemeIconConverter}}"/>
+            </Button>
+        </Grid>
+
+        <!-- 2. ФИЛЬТР (Сразу под шапкой) -->
+        <Border DockPanel.Dock="Top" 
+                Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                CornerRadius="10" 
+                Padding="15" 
+                Margin="0,0,0,25"
+                BoxShadow="0 2 6 0 #00000008">
+            <StackPanel Orientation="Horizontal" Spacing="15">
+                <TextBlock Text="Фильтр:" 
+                           VerticalAlignment="Center" 
+                           FontWeight="SemiBold" 
+                           Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                
+                <ComboBox SelectedIndex="{Binding SelectedFilterIndex}" Classes="filter-box" BorderThickness="0">
+                    <ComboBoxItem Content="📋 Все задачи"/>
+                    <ComboBoxItem Content="⏳ В процессе"/>
+                    <ComboBoxItem Content="✅ Готово"/>
+                </ComboBox>
+            </StackPanel>
+        </Border>
+
+        <!-- 3. СПИСОК ЗАДАЧ (Центр, занимает всё свободное место) -->
+        <!-- Обернут в ScrollViewer, чтобы прокручивался только список, а не всё окно -->
+        <ScrollViewer DockPanel.Dock="Top" 
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Margin="0,0,0,20">
+            <ListBox ItemsSource="{Binding DisplayedTasks}" 
+                     BorderThickness="0"
+                     Background="Transparent">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border Classes="task-card">
+                            <Grid ColumnDefinitions="Auto, *, Auto">
+                                <CheckBox Grid.Column="0" 
+                                          IsChecked="{Binding IsCompleted}"
+                                          Command="{Binding $parent[Window].DataContext.ToggleCompleteCommand}"
+                                          CommandParameter="{Binding}"
+                                          VerticalAlignment="Center"
+                                          Margin="0,0,15,0"
+                                          FontSize="20"
+                                          Foreground="{DynamicResource SystemAccentColor}"/>
+
+                                <TextBlock Grid.Column="1" 
+                                           Text="{Binding Title}" 
+                                           VerticalAlignment="Center"
+                                           FontSize="16"
+                                           TextWrapping="Wrap"
+                                           Margin="0,0,15,0"
+                                           Foreground="{Binding IsCompleted, Converter={StaticResource ColorConverter}}"
+                                           TextDecorations="{Binding IsCompleted, Converter={StaticResource StrikeConverter}}"/>
+
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="5">
+                                    <Button Content="✅" Classes="icon-btn complete"
+                                            Command="{Binding $parent[Window].DataContext.ToggleCompleteCommand}"
+                                            CommandParameter="{Binding}"/>
+                                    <Button Content="🗑️" Classes="icon-btn delete"
+                                            Command="{Binding $parent[Window].DataContext.DeleteTaskCommand}"
+                                            CommandParameter="{Binding}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </ScrollViewer>
+
+        <!-- 4. ПОЛЕ ВВОДА (Жестко прижато к низу) -->
+        <Border DockPanel.Dock="Bottom" 
+                Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                CornerRadius="12" 
+                Padding="15"
+                BoxShadow="0 -4 12 0 #00000010">
+            <Grid ColumnDefinitions="*, Auto">
+                <TextBox Grid.Column="0" 
+                         Text="{Binding NewTaskText}" 
+                         Watermark="Что нужно сделать?..."
+                         Classes="modern-input"
+                         Margin="0,0,15,0"/>
+                
+                <Button Grid.Column="1" 
+                        Content="➕ Добавить" 
+                        Command="{Binding AddTaskCommand}"
+                        Classes="action-btn"/>
+            </Grid>
+        </Border>
+    </DockPanel>
+</Window>

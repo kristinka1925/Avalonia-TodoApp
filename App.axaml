@@ -1,0 +1,24 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:prakt"
+             xmlns:converters="using:prakt.Converters"
+             x:Class="prakt.App"
+             RequestedThemeVariant="Default">
+
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+
+    <Application.Resources>
+        <!-- Конвертеры для задач -->
+        <converters:BoolToCompletedStyleConverter x:Key="ColorConverter"/>
+        <converters:BoolToStrikethroughConverter x:Key="StrikeConverter"/>
+        
+        <!-- НОВЫЙ КОНВЕРТЕР ДЛЯ ТЕМЫ -->
+        <converters:ThemeIconConverter x:Key="ThemeIconConverter"/>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+    </Application.Styles>
+</Application>
